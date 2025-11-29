@@ -1,241 +1,55 @@
--- 🌸 Pink Aesthetic Fly GUI (Full Version V24)
--- Safe for Roblox Studio (LocalScript)
--- Anti Multi Load
-if _G.PinkFlyLoaded then
-    warn("Pink Fly GUI already loaded!")
-    return
-end
+-- 🌸 Pink Aesthetic Fly GUI (Mobile Version)
+if _G.PinkFlyLoaded then return end
 _G.PinkFlyLoaded = true
 
--- SERVICES
 local UIS = game:GetService("UserInputService")
 local Players = game:GetService("Players")
 local player = Players.LocalPlayer
-local character = player.Character or player.CharacterAdded:Wait()
-local root = character:WaitForChild("HumanoidRootPart")
-local humanoid = character:FindFirstChildWhichIsA("Humanoid")
+local char = player.Character or player.CharacterAdded:Wait()
+local root = char:WaitForChild("HumanoidRootPart")
+local hum = char:WaitForChild("Humanoid")
 
--- GUI CREATION
-local ScreenGui = Instance.new("ScreenGui")
-ScreenGui.Name = "PinkFlyUI"
-ScreenGui.IgnoreGuiInset = true
+-- GUI
+local ScreenGui = Instance.new("ScreenGui", player:WaitForChild("PlayerGui"))
+ScreenGui.Name = "PinkFlyMobile"
 ScreenGui.ResetOnSpawn = false
-ScreenGui.Parent = player:WaitForChild("PlayerGui")
 
 -- MAIN FRAME
 local Main = Instance.new("Frame")
-Main.Size = UDim2.new(0, 260, 0, 300)
-Main.Position = UDim2.new(0.1, 0, 0.2, 0)
+Main.Size = UDim2.new(0, 260, 0, 330)
+Main.Position = UDim2.new(0.1, 0, 0.25, 0)
 Main.BackgroundColor3 = Color3.fromRGB(255, 182, 193)
-Main.BorderSizePixel = 0
 Main.BackgroundTransparency = 0.25
+Main.BorderSizePixel = 0
 Main.Parent = ScreenGui
-
--- UICorner aesthetic
-local corner = Instance.new("UICorner", Main)
-corner.CornerRadius = UDim.new(0, 18)
+Instance.new("UICorner", Main).CornerRadius = UDim.new(0, 18)
 
 -- HEADER
-local Header = Instance.new("TextLabel")
+local Header = Instance.new("TextLabel", Main)
 Header.Size = UDim2.new(1, 0, 0, 40)
 Header.BackgroundColor3 = Color3.fromRGB(255, 142, 168)
-Header.BorderSizePixel = 0
-Header.Text = "🌸 Pink Aesthetic Fly GUI"
+Header.Text = "🌸 Pink Fly - Mobile"
 Header.TextColor3 = Color3.new(1,1,1)
 Header.Font = Enum.Font.GothamBold
 Header.TextSize = 16
-Header.Parent = Main
-
-local headerCorner = Instance.new("UICorner", Header)
-headerCorner.CornerRadius = UDim.new(0, 18)
+Header.BorderSizePixel = 0
+Instance.new("UICorner", Header).CornerRadius = UDim.new(0, 18)
 
 -- CLOSE BUTTON
-local CloseBtn = Instance.new("TextButton")
-CloseBtn.Size = UDim2.new(0, 40, 0, 40)
-CloseBtn.Position = UDim2.new(1, -45, 0, 0)
-CloseBtn.BackgroundColor3 = Color3.fromRGB(255, 109, 136)
-CloseBtn.Text = "X"
-CloseBtn.TextColor3 = Color3.new(1,1,1)
-CloseBtn.Font = Enum.Font.GothamBold
-CloseBtn.TextSize = 18
-CloseBtn.Parent = Main
-Instance.new("UICorner", CloseBtn).CornerRadius = UDim.new(0, 14)
+local Close = Instance.new("TextButton", Main)
+Close.Size = UDim2.new(0, 40, 0, 40)
+Close.Position = UDim2.new(1, -45, 0, 0)
+Close.Text = "X"
+Close.BackgroundColor3 = Color3.fromRGB(255, 109, 136)
+Close.TextColor3 = Color3.new(1,1,1)
+Close.Font = Enum.Font.GothamBold
+Close.TextSize = 20
+Instance.new("UICorner", Close).CornerRadius = UDim.new(0, 14)
 
 -- MINIMIZE BUTTON
-local MiniBtn = Instance.new("TextButton")
-MiniBtn.Size = UDim2.new(0, 40, 0, 40)
-MiniBtn.Position = UDim2.new(1, -90, 0, 0)
-MiniBtn.BackgroundColor3 = Color3.fromRGB(255, 109, 136)
-MiniBtn.Text = "-"
-MiniBtn.TextColor3 = Color3.new(1,1,1)
-MiniBtn.Font = Enum.Font.GothamBold
-MiniBtn.TextSize = 24
-MiniBtn.Parent = Main
-Instance.new("UICorner", MiniBtn).CornerRadius = UDim.new(0, 14)
-
--- BODY CONTENT FRAME
-local Content = Instance.new("Frame")
-Content.Size = UDim2.new(1, 0, 1, -40)
-Content.Position = UDim2.new(0, 0, 0, 40)
-Content.BackgroundTransparency = 1
-Content.Parent = Main
-
--- BUTTONS
-local FlyBtn = Instance.new("TextButton")
-FlyBtn.Size = UDim2.new(0.8, 0, 0, 40)
-FlyBtn.Position = UDim2.new(0.1, 0, 0.05, 0)
-FlyBtn.BackgroundColor3 = Color3.fromRGB(255, 162, 188)
-FlyBtn.Text = "🌸 Normal Fly"
-FlyBtn.TextColor3 = Color3.new(1,1,1)
-FlyBtn.Font = Enum.Font.GothamBold
-FlyBtn.TextSize = 18
-FlyBtn.Parent = Content
-Instance.new("UICorner", FlyBtn).CornerRadius = UDim.new(0, 12)
-
-local CFlyBtn = Instance.new("TextButton")
-CFlyBtn.Size = UDim2.new(0.8, 0, 0, 40)
-CFlyBtn.Position = UDim2.new(0.1, 0, 0.22, 0)
-CFlyBtn.BackgroundColor3 = Color3.fromRGB(255, 162, 188)
-CFlyBtn.Text = "✨ CFrame Fly"
-CFlyBtn.TextColor3 = Color3.new(1,1,1)
-CFlyBtn.Font = Enum.Font.GothamBold
-CFlyBtn.TextSize = 18
-CFlyBtn.Parent = Content
-Instance.new("UICorner", CFlyBtn).CornerRadius = UDim.new(0, 12)
-
--- SPEED SLIDER LABEL
-local SpeedLabel = Instance.new("TextLabel")
-SpeedLabel.Text = "Fly Speed"
-SpeedLabel.Size = UDim2.new(1, 0, 0, 20)
-SpeedLabel.Position = UDim2.new(0, 0, 0.40, 0)
-SpeedLabel.BackgroundTransparency = 1
-SpeedLabel.TextColor3 = Color3.new(1,1,1)
-SpeedLabel.Font = Enum.Font.Gotham
-SpeedLabel.TextSize = 14
-SpeedLabel.Parent = Content
-
--- SPEED TEXTBOX
-local SpeedBox = Instance.new("TextBox")
-SpeedBox.Size = UDim2.new(0.8, 0, 0, 35)
-SpeedBox.Position = UDim2.new(0.1, 0, 0.47, 0)
-SpeedBox.BackgroundColor3 = Color3.fromRGB(255, 173, 199)
-SpeedBox.Text = "4"
-SpeedBox.TextColor3 = Color3.new(1,1,1)
-SpeedBox.TextSize = 16
-SpeedBox.Font = Enum.Font.GothamBold
-SpeedBox.Parent = Content
-Instance.new("UICorner", SpeedBox).CornerRadius = UDim.new(0, 10)
-
--- TRANSPARENCY
-local TransLabel = Instance.new("TextLabel")
-TransLabel.Text = "GUI Transparency (0 - 1)"
-TransLabel.Size = UDim2.new(1, 0, 0, 20)
-TransLabel.Position = UDim2.new(0, 0, 0.63, 0)
-TransLabel.BackgroundTransparency = 1
-TransLabel.TextColor3 = Color3.new(1,1,1)
-TransLabel.Font = Enum.Font.Gotham
-TransLabel.TextSize = 14
-TransLabel.Parent = Content
-
-local TransBox = Instance.new("TextBox")
-TransBox.Size = UDim2.new(0.8, 0, 0, 35)
-TransBox.Position = UDim2.new(0.1, 0, 0.70, 0)
-TransBox.BackgroundColor3 = Color3.fromRGB(255, 173, 199)
-TransBox.Text = "0.25"
-TransBox.TextColor3 = Color3.new(1,1,1)
-TransBox.TextSize = 16
-TransBox.Font = Enum.Font.GothamBold
-TransBox.Parent = Content
-Instance.new("UICorner", TransBox).CornerRadius = UDim.new(0, 10)
-
--- VARIABLES
-local flying = false
-local cframefly = false
-local noclip = false
-local speed = 4
-
--- UPDATE TRANSPARENCY
-local function UpdateTransparency()
-    local val = tonumber(TransBox.Text)
-    if val then
-        Main.BackgroundTransparency = val
-    end
-end
-
-TransBox.FocusLost:Connect(UpdateTransparency)
-
--- FLY FUNCTION
-local function StartFly()
-    flying = true
-    noclip = true
-
-    humanoid:ChangeState(Enum.HumanoidStateType.Physics)
-
-    while flying do
-        task.wait()
-        local cam = workspace.CurrentCamera
-        local move = Vector3.zero
-
-        if UIS:IsKeyDown(Enum.KeyCode.W) then move += cam.CFrame.LookVector end
-        if UIS:IsKeyDown(Enum.KeyCode.S) then move -= cam.CFrame.LookVector end
-        if UIS:IsKeyDown(Enum.KeyCode.A) then move -= cam.CFrame.RightVector end
-        if UIS:IsKeyDown(Enum.KeyCode.D) then move += cam.CFrame.RightVector end
-
-        if not cframefly then
-            if UIS:IsKeyDown(Enum.KeyCode.Q) then move += Vector3.new(0, speed/2, 0) end
-            if UIS:IsKeyDown(Enum.KeyCode.E) then move -= Vector3.new(0, speed/2, 0) end
-        end
-        
-        root.Velocity = move * speed
-    end
-end
-
-local function StopFly()
-    flying = false
-    noclip = false
-    humanoid:ChangeState(Enum.HumanoidStateType.Running)
-end
-
--- BUTTON FUNCTIONS
-FlyBtn.MouseButton1Click:Connect(function()
-    speed = tonumber(SpeedBox.Text) or 4
-
-    if flying then
-        FlyBtn.Text = "🌸 Normal Fly"
-        StopFly()
-    else
-        FlyBtn.Text = "Flying..."
-        StartFly()
-    end
-end)
-
-CFlyBtn.MouseButton1Click:Connect(function()
-    cframefly = not cframefly
-
-    if cframefly then
-        CFlyBtn.Text = "✨ CFrame Fly [ON]"
-    else
-        CFlyBtn.Text = "✨ CFrame Fly [OFF]"
-    end
-end)
-
--- CLOSE
-CloseBtn.MouseButton1Click:Connect(function()
-    ScreenGui:Destroy()
-end)
-
--- MINIMIZE
-local minimized = false
-MiniBtn.MouseButton1Click:Connect(function()
-    minimized = not minimized
-
-    if minimized then
-        Content.Visible = false
-        Main.Size = UDim2.new(0, 260, 0, 40)
-        MiniBtn.Text = "+"
-    else
-        Content.Visible = true
-        Main.Size = UDim2.new(0, 260, 0, 300)
-        MiniBtn.Text = "-"
-    end
-end)
+local Mini = Instance.new("TextButton", Main)
+Mini.Size = UDim2.new(0, 40, 0, 40)
+Mini.Position = UDim2.new(1, -90, 0, 0)
+Mini.Text = "-"
+Mini.BackgroundColor3 = Color3.fromRGB(255, 109, 136)
+Mini.TextColor
